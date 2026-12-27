@@ -16,9 +16,13 @@ public class ProductController {
         this.productService = productService;
     }
 
+    // GET /api/products?search=...&categoryId=...  (both optional; none = all products)
     @GetMapping
-    public List<Product> getAllProducts() {
-        return productService.getAllProducts();
+    public List<Product> getProducts(
+            @RequestParam(required = false) String search,
+            @RequestParam(required = false) Long categoryId
+    ) {
+        return productService.searchProducts(search, categoryId);
     }
 
     @GetMapping("/{id}")

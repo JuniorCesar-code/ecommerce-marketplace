@@ -35,7 +35,7 @@ class ProductControllerTest {
 
     @Test
     void shouldReturnEmptyProductList() throws Exception {
-        when(productService.getAllProducts()).thenReturn(List.of());
+        when(productService.searchProducts(null, null)).thenReturn(List.of());
 
         mockMvc.perform(get("/api/products"))
                 .andExpect(status().isOk())
